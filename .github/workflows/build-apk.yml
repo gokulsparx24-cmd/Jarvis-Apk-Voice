@@ -17,5 +17,6 @@ jobs:
       - run: gradle -p WebSaveApp assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: Jarvis-APK
+          name: InstaBro-APK
           path: WebSaveApp/app/build/outputs/apk/debug/app-debug.apk
+          # renamed on download only; file inside stays app-debug.apk
