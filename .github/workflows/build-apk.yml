@@ -13,10 +13,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: unzip -q InstaBro.zip
-      - run: gradle -p WebSaveApp assembleDebug
+      - run: unzip -q AiVideoApp.zip
+      - run: gradle -p AiVideoApp assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: InstaBro-APK
-          path: WebSaveApp/app/build/outputs/apk/debug/app-debug.apk
-          # renamed on download only; file inside stays app-debug.apk
+          name: AiVideoApp-APK
+          path: AiVideoApp/app/build/outputs/apk/debug/app-debug.apk
