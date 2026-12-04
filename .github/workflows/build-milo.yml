@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   push:
     branches: [milo]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,3 +22,9 @@ jobs:
         with:
           name: Milo-apk
           path: Milo/app/build/outputs/apk/debug/app-debug.apk
+      - name: Publish direct APK download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp Milo/app/build/outputs/apk/debug/app-debug.apk Milo.apk
+          gh release create "milo-v1.${{ github.run_number }}" Milo.apk --target "$GITHUB_SHA" --title "Milo 1.${{ github.run_number }}" --notes "Milo voice assistant (test build)"
